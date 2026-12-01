@@ -77,6 +77,15 @@ public class AuthService {
     }
 
     @Transactional
+    public void resetPassword(String email, String newPassword) {
+        User user = userRepository.findByEmail(email.trim().toLowerCase())
+                .orElseThrow(() -> new SystemException(ErrorCode.USER_NOT_FOUND, "User not found"));
+        user.setPasswordHash(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
+        log.info("Password reset for user {}", user.getUserID());
+    }
+
+    @Transactional
     public void changePassword(Long userId, String oldPassword, String newPassword) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new SystemException(ErrorCode.USER_NOT_FOUND, "User not found"));

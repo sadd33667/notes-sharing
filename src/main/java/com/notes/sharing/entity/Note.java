@@ -30,6 +30,9 @@ public class Note {
     @Builder.Default
     private Boolean isPinned = false;
 
+    @Builder.Default
+    private Boolean isDraft = false;
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private LocalDateTime startDate;

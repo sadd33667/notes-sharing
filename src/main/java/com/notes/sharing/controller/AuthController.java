@@ -4,6 +4,7 @@ import com.notes.sharing.dto.AuthResponse;
 import com.notes.sharing.dto.ChangePasswordRequest;
 import com.notes.sharing.dto.LoginRequest;
 import com.notes.sharing.dto.RegisterRequest;
+import com.notes.sharing.dto.ResetPasswordRequest;
 import com.notes.sharing.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -39,5 +40,10 @@ public class AuthController {
         authService.changePassword(userId, body.getOldPassword(), body.getNewPassword());
         return ResponseEntity.ok().build();
     }
-    
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<Void> resetPassword(@Valid @RequestBody ResetPasswordRequest body) {
+        authService.resetPassword(body.getEmail(), body.getNewPassword());
+        return ResponseEntity.ok().build();
+    }
 }

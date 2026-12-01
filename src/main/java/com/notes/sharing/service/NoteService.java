@@ -44,6 +44,9 @@ public class NoteService {
                 .noteType(req.getNoteType() != null ? req.getNoteType() : "text")
                 .color(req.getColor())
                 .visibility(req.getVisibility() != null ? req.getVisibility() : "private")
+                .isDraft(req.getIsDraft() != null ? req.getIsDraft() : false)
+                .startDate(req.getStartDate())
+                .endDate(req.getEndDate())
                 .build();
 
         if (!"private".equalsIgnoreCase(note.getVisibility())
@@ -75,7 +78,7 @@ public class NoteService {
 
     @Transactional
     public NoteResponse updateNote(Long noteId, Long requesterId, String title, String contents,
-                                  String noteType, String visibility, String color) {
+                                  String noteType, String visibility, String color, Boolean isDraft) {
         Note note = noteRepository.findById(noteId)
                 .orElseThrow(() -> new SystemException(ErrorCode.NOTE_NOT_FOUND, "Note not found: " + noteId));
 
@@ -89,11 +92,12 @@ public class NoteService {
         }
         if (title != null && !title.isBlank()) note.setTitle(title);
         if (contents != null) note.setContents(contents);
-        // Only the owner may change type/visibility/color.
+        // Only the owner may change type/visibility/color/isDraft.
         if (isOwner) {
             if (noteType != null && !noteType.isBlank()) note.setNoteType(noteType);
             if (visibility != null && !visibility.isBlank()) note.setVisibility(visibility);
             if (color != null) note.setColor(color.isBlank() ? null : color);
+            if (isDraft != null) note.setIsDraft(isDraft);
         }
         Note saved = noteRepository.save(note);
         log.info("Note {} updated by user {}", noteId, requesterId);

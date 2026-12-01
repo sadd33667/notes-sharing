@@ -13,6 +13,7 @@ public class NoteResponse {
     private String noteType;
     private String color;
     private Boolean isPinned;
+    private Boolean isDraft;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String visibility;

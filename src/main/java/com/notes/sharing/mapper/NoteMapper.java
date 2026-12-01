@@ -18,6 +18,7 @@ public class NoteMapper {
                 .noteType(n.getNoteType())
                 .color(n.getColor())
                 .isPinned(n.getIsPinned())
+                .isDraft(n.getIsDraft())
                 .createdAt(n.getCreatedAt())
                 .updatedAt(n.getUpdatedAt())
                 .visibility(n.getVisibility())

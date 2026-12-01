@@ -9,4 +9,5 @@ public class UpdateNoteRequest {
     private String noteType;
     private String visibility;
     private String color;
+    private Boolean isDraft;
 }

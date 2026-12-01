@@ -12,4 +12,7 @@ public class CreateNoteRequest {
     private String noteType;
     private String color;
     private String visibility;
+    private Boolean isDraft;
+    private java.time.LocalDateTime startDate;
+    private java.time.LocalDateTime endDate;
 }

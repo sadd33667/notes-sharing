@@ -11,7 +11,7 @@ import java.util.List;
 public interface NoteRepository extends JpaRepository<Note, Long> {
     List<Note> findByOwner_UserID(Long ownerId);
 
-    @Query("SELECT n FROM Note n WHERE n.owner.userID = :ownerId AND n.startDate >= :from AND n.startDate <= :to ORDER BY n.startDate")
+    @Query("SELECT n FROM Note n WHERE n.owner.userID = :ownerId AND (n.startDate IS NULL OR (n.startDate >= :from AND n.startDate <= :to)) ORDER BY COALESCE(n.startDate, n.createdAt)")
     List<Note> findUpcoming(@Param("ownerId") Long ownerId,
                            @Param("from") LocalDateTime from,
                            @Param("to") LocalDateTime to);
