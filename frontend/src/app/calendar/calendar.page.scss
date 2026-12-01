@@ -1,0 +1,120 @@
+.calendar-bg {
+  --background: var(--ns-bg);
+}
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.date-card {
+  border-radius: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.date-card ion-card-title {
+  font-weight: 700;
+  color: var(--ns-primary);
+}
+.date-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.date-item {
+  flex: 1;
+  min-width: 140px;
+}
+.load-btn {
+  --background: var(--ns-gradient);
+  --color: #fff;
+  font-weight: 700;
+  height: 44px;
+}
+.empty {
+  color: var(--ns-text-secondary);
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 14px;
+}
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--ns-text-secondary);
+}
+.empty-state .empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+.empty-state h3 {
+  margin: 0 0 4px;
+  color: var(--ns-text);
+  font-weight: 700;
+  font-size: 18px;
+}
+.empty-state p {
+  margin: 0;
+  font-size: 14px;
+}
+.loading-state {
+  text-align: center;
+  color: var(--ns-text-secondary);
+  padding: 24px;
+}
+.loading-state ion-spinner {
+  margin-bottom: 8px;
+}
+.note-card {
+  --background: var(--ion-card-background);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border: 1px solid #f1f5f9;
+}
+.note-card h2 {
+  font-weight: 700;
+  color: var(--ns-text);
+  font-size: 16px;
+}
+.note-card .content {
+  color: #475569;
+  font-size: 14px;
+  margin: 4px 0 8px;
+}
+.note-card .meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.note-card .meta ion-chip {
+  --background: #f1f5f9;
+  --color: #475569;
+  font-size: 11px;
+  height: 22px;
+}
+.note-card .date-range {
+  color: #94a3b8;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+.brand-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.error-msg {
+  color: var(--ns-danger);
+  font-size: 13px;
+  margin: 8px 0;
+}
+.container { max-inline-size: 920px; margin-inline: auto; padding: clamp(14px, 4vw, 30px); }
+.page-intro { padding: clamp(20px, 5vw, 34px); border-radius: var(--ns-radius-xl); background: radial-gradient(ellipse at 90% 10%, #7343c6, transparent 65%), #30126a; color: white; margin-block-end: var(--ns-space-lg); }
+.page-intro h1 { margin: 0; font-size: clamp(1.55rem, 5vw, 2.2rem); }
+ion-card { margin-inline: 0; }
+ion-card-title { color: var(--ns-text); font-family: var(--ns-header-font); }
+ion-list { background: transparent; padding: 0; }
+.empty-state { border: 1px dashed var(--ns-border); border-radius: var(--ns-radius-lg); }
+@media (max-width: 480px) { .date-row { flex-direction: column; } }

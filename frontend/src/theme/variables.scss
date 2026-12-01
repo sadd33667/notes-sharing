@@ -1,0 +1,291 @@
+/* ============================================================
+   Design System — NoteShare (Premium Modern Educational)
+   Inspired by: Evernote, ShareNotes, modern fintech apps
+   Arabic-first, RTL, clean, minimal, premium
+   ============================================================ */
+
+/* ---------- Fonts ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap');
+
+:root {
+  /* ---------- Brand colors ---------- */
+  --ion-color-primary: #6d28d9;
+  --ion-color-primary-rgb: 109, 40, 217;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #4C1D95;
+  --ion-color-primary-tint: #A78BFA;
+
+  --ion-color-secondary: #A78BFA;
+  --ion-color-secondary-rgb: 167, 139, 250;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #6d28d9;
+  --ion-color-secondary-tint: #C4B5FD;
+
+  --ion-color-tertiary: #10B981;
+  --ion-color-tertiary-rgb: 16, 185, 129;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #059669;
+  --ion-color-tertiary-tint: #34D399;
+
+  --ion-color-success: #10B981;
+  --ion-color-warning: #F59E0B;
+  --ion-color-danger: #EF4444;
+
+  /* ---------- Surfaces ---------- */
+  --ion-background-color: #F8F7FF;
+  --ion-background-color-rgb: 248, 247, 255;
+  --ion-text-color: #17122B;
+  --ion-text-color-rgb: 23, 18, 43;
+  --ion-card-background: #ffffff;
+  --ion-item-background: #ffffff;
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-color: #17122B;
+  --ion-tab-bar-background: #ffffff;
+  --ion-tab-bar-color: #79748C;
+  --ion-tab-bar-color-selected: #6d28d9;
+
+  /* ---------- Typography ---------- */
+  --ion-font-family: 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+
+  /* ---------- Custom tokens ---------- */
+  --ns-primary: #6d28d9;
+  --ns-primary-deep: #4C1D95;
+  --ns-primary-soft: #A78BFA;
+  --ns-lavender: #EDE9FE;
+  --ns-bg: #F8F7FF;
+  --ns-text: #17122B;
+  --ns-text-secondary: #79748C;
+  --ns-border: #E9E5F3;
+  --ns-success: #10B981;
+  --ns-warning: #F59E0B;
+  --ns-danger: #EF4444;
+
+  --ns-gradient: linear-gradient(135deg, #4C1D95 0%, #6d28d9 55%, #A78BFA 100%);
+
+  --ns-radius-sm: 10px;
+  --ns-radius-md: 14px;
+  --ns-radius-lg: 20px;
+  --ns-radius-xl: 24px;
+  --ns-radius-pill: 999px;
+
+  --ns-shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+  --ns-shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --ns-shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --ns-shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+
+  --ns-space-xs: 4px;
+  --ns-space-sm: 8px;
+  --ns-space-md: 12px;
+  --ns-space-lg: 16px;
+  --ns-space-xl: 24px;
+  --ns-space-2xl: 32px;
+
+  --ns-header-font: 'Cairo', 'Segoe UI', sans-serif;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root:has(body:not(.light)) {
+    --ion-background-color: #0f0a1a;
+    --ion-background-color-rgb: 15, 10, 26;
+    --ion-text-color: #f1f0f5;
+    --ion-text-color-rgb: 241, 240, 245;
+    --ion-card-background: #1a1325;
+    --ion-item-background: #1a1325;
+    --ion-toolbar-background: #1a1325;
+    --ion-toolbar-color: #f1f0f5;
+    --ion-tab-bar-background: #1a1325;
+    --ion-tab-bar-color: #94a3b8;
+    --ion-tab-bar-color-selected: #a78bfa;
+    --ns-bg: #0f0a1a;
+    --ns-text: #f1f0f5;
+  }
+}
+
+body.dark {
+  --ion-background-color: #0f0a1a;
+  --ion-background-color-rgb: 15, 10, 26;
+  --ion-text-color: #f1f0f5;
+  --ion-text-color-rgb: 241, 240, 245;
+  --ion-card-background: #1a1325;
+  --ion-item-background: #1a1325;
+  --ion-toolbar-background: #1a1325;
+  --ion-toolbar-color: #f1f0f5;
+  --ion-tab-bar-background: #1a1325;
+  --ion-tab-bar-color: #94a3b8;
+  --ion-tab-bar-color-selected: #a78bfa;
+  --ns-bg: #0f0a1a;
+  --ns-text: #f1f0f5;
+}
+
+body {
+  font-family: var(--ion-font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ns-header-font);
+  font-weight: 700;
+}
+
+/* Global component polish */
+ion-toolbar {
+  --background: var(--ion-toolbar-background);
+  --color: var(--ion-toolbar-color);
+  --border-width: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+ion-card {
+  border-radius: var(--ns-radius-lg);
+  box-shadow: var(--ns-shadow-sm);
+  margin-bottom: var(--ns-space-lg);
+  border: 1px solid var(--ns-border);
+  background: var(--ion-card-background);
+}
+
+ion-button {
+  --border-radius: var(--ns-radius-md);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+}
+
+ion-button[color="primary"] {
+  --background: var(--ns-gradient);
+  --color: #ffffff;
+  font-weight: 700;
+}
+
+ion-item {
+  --border-radius: var(--ns-radius-md);
+  --background: var(--ion-item-background);
+  --padding-start: 14px;
+  --padding-end: 14px;
+  margin-bottom: var(--ns-space-xs);
+  border-radius: var(--ns-radius-md);
+}
+
+ion-chip {
+  --border-radius: var(--ns-radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+ion-tab-bar {
+  --background: var(--ion-tab-bar-background);
+  border-top: 1px solid var(--ns-border);
+  padding-bottom: env(safe-area-inset-bottom);
+  height: 60px;
+}
+
+ion-tab-button {
+  --color: var(--ion-tab-bar-color);
+  --color-selected: var(--ion-tab-bar-color-selected);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+ion-searchbar {
+  --background: #f1f5f9;
+  --border-radius: var(--ns-radius-md);
+  --box-shadow: none;
+  --icon-color: #79748C;
+  padding: 8px 12px;
+}
+
+ion-fab-button {
+  --background: var(--ns-gradient);
+  --color: #ffffff;
+  box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+}
+
+/* RTL support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+/* Utility classes */
+.ns-empty-state {
+  text-align: center;
+  padding: var(--ns-space-2xl) var(--ns-space-lg);
+  color: var(--ion-color-medium);
+}
+.ns-empty-state .ns-empty-icon {
+  font-size: 56px;
+  margin-bottom: var(--ns-space-sm);
+  opacity: 0.5;
+  color: var(--ns-primary);
+}
+.ns-empty-state h3 {
+  margin: 0 0 var(--ns-space-xs);
+  color: var(--ion-text-color);
+  font-weight: 700;
+  font-size: 18px;
+  font-family: var(--ns-header-font);
+}
+.ns-empty-state p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ion-color-medium);
+}
+
+.ns-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ion-text-color);
+  margin: var(--ns-space-lg) 0 var(--ns-space-sm);
+  padding: 0 var(--ns-space-xs);
+  font-family: var(--ns-header-font);
+}
+
+.ns-card-title {
+  font-weight: 700;
+  color: var(--ns-primary);
+  font-size: 18px;
+  font-family: var(--ns-header-font);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Safe area */
+ion-content {
+  --padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .login-card, .dashboard-bg .hero, .profile-header {
+    animation: fadeIn 220ms ease-out both;
+  }
+
+  ion-button, .stat-card {
+    transition: transform 150ms ease-out;
+  }
+
+  ion-button:active, .stat-card:active {
+    transform: scale(0.97);
+  }
+}

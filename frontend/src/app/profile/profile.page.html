@@ -1,0 +1,149 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" fill="clear" color="medium">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="brand-title">{{ 'ui.Profile' | t }}</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" fill="clear" color="medium">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="profile-bg">
+  <div class="container">
+    <div class="profile-header" *ngIf="loadingProfile() || loadingSettings() || profileFailed() || settingsFailed()">
+      <p *ngIf="loadingProfile() || loadingSettings()" role="status">{{ 'common.loading' | t }}</p>
+      <div *ngIf="!loadingProfile() && !loadingSettings() && (profileFailed() || settingsFailed())" role="alert">
+        <p>{{ 'profile.loadError' | t }}</p>
+        <ion-button fill="outline" (click)="load()">{{ 'common.retry' | t }}</ion-button>
+      </div>
+    </div>
+    <!-- Avatar + account info -->
+    <section class="profile-header identity" *ngIf="!loadingProfile() && !profileFailed()" aria-labelledby="profile-name">
+      <div class="avatar">
+        <img *ngIf="localAvatar || profile.image" [src]="localAvatar || profile.image" alt="" />
+        <span *ngIf="!localAvatar && !profile.image">{{ (profile.username || '?')[0].toUpperCase() }}</span>
+      </div>
+      <div class="identity-details">
+        <h1 id="profile-name">{{ profile.username || ('profile.title' | t) }}</h1>
+        <p class="email" dir="auto">{{ profile.email }}</p>
+        <p class="tag" *ngIf="profile.userTag">{{ profile.userTag }}</p>
+      </div>
+      <div class="identity-actions">
+      <input #avatarFile type="file" accept="image/jpeg,image/png,image/webp" hidden (change)="chooseAvatar($event)" />
+      <ion-button fill="outline" [disabled]="!profile.email" (click)="avatarFile.click()">{{ 'profile.chooseAvatar' | t }}</ion-button>
+      <ion-button *ngIf="localAvatar" fill="clear" (click)="removeLocalAvatar()">{{ 'profile.removeAvatar' | t }}</ion-button>
+      <p *ngIf="avatarError" role="alert">{{ 'profile.avatarError' | t }}</p>
+      <p *ngIf="localAvatar">{{ 'profile.avatarLocal' | t }}</p>
+      </div>
+    </section>
+
+    <div class="profile-column">
+    <!-- Account info card -->
+    <ion-card class="info-card" *ngIf="!loadingProfile() && !profileFailed()">
+      <ion-card-header><ion-card-title>{{ 'ui.Account info' | t }}</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <div class="info-row"><span>{{ 'ui.Username' | t }}</span><span>{{ profile.username || '-' }}</span></div>
+        <div class="info-row"><span>{{ 'ui.Email' | t }}</span><span>{{ profile.email || '-' }}</span></div>
+        <div class="info-row"><span>{{ 'ui.User tag' | t }}</span><span>{{ profile.userTag || '-' }}</span></div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Settings -->
+    <ion-card>
+      <ion-card-header><ion-card-title>{{ 'ui.Settings' | t }}</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <ion-item lines="none">
+          <ion-icon name="moon-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>{{ 'ui.Theme' | t }}</ion-label>
+          <ion-select [(ngModel)]="settings.theme" interface="popover" (ionChange)="onThemeChange()">
+            <ion-select-option value="light">{{ 'ui.Light' | t }}</ion-select-option>
+            <ion-select-option value="dark">{{ 'ui.Dark' | t }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-icon name="language-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>{{ 'ui.Language' | t }}</ion-label>
+          <ion-select [(ngModel)]="settings.language" interface="popover">
+            <ion-select-option value="en">{{ 'ui.English' | t }}</ion-select-option>
+            <ion-select-option value="ar">{{ 'ui.Arabic' | t }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-icon name="notifications-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>{{ 'ui.Notifications' | t }}</ion-label>
+          <ion-toggle [(ngModel)]="settings.notificationsEnabled"></ion-toggle>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-icon name="shield-checkmark-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>{{ 'ui.2FA' | t }}</ion-label>
+          <ion-toggle [(ngModel)]="settings.twoFactorEnabled"></ion-toggle>
+        </ion-item>
+        <ion-button expand="block" [disabled]="loadingSettings() || settingsFailed()" (click)="saveSettings()" class="save-btn ion-margin-top">{{ 'ui.Save settings' | t }}</ion-button>
+        <ion-text color="success" *ngIf="setMsg"><p class="msg">{{ setMsg }}</p></ion-text>
+      </ion-card-content>
+    </ion-card>
+    </div>
+    <div class="profile-column">
+
+    <!-- Edit profile -->
+    <ion-card>
+      <ion-card-header><ion-card-title>{{ 'ui.Edit profile' | t }}</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <ion-item lines="inset">
+          <ion-icon name="person-outline" slot="start" color="medium"></ion-icon>
+          <ion-label position="stacked">{{ 'ui.Bio' | t }}</ion-label>
+          <ion-input [(ngModel)]="profile.bio" [placeholder]="'ui.About you' | t"></ion-input>
+        </ion-item>
+        <ion-item lines="inset">
+          <ion-icon name="call-outline" slot="start" color="medium"></ion-icon>
+          <ion-label position="stacked">{{ 'ui.Phone' | t }}</ion-label>
+          <ion-input [(ngModel)]="profile.phoneNumber" placeholder="+970..."></ion-input>
+        </ion-item>
+        <ion-item lines="inset">
+          <ion-icon name="image-outline" slot="start" color="medium"></ion-icon>
+          <ion-label position="stacked">{{ 'ui.Image URL' | t }}</ion-label>
+          <ion-input [(ngModel)]="profile.image" placeholder="https://..."></ion-input>
+        </ion-item>
+        <ion-item lines="inset">
+          <ion-icon name="mail-outline" slot="start" color="medium"></ion-icon>
+          <ion-label position="stacked">{{ 'ui.Secondary email' | t }}</ion-label>
+          <ion-input type="email" autocomplete="off" [(ngModel)]="profile.secondaryEmail" placeholder="alt@example.com"></ion-input>
+        </ion-item>
+        <ion-button expand="block" [disabled]="loadingProfile() || profileFailed()" (click)="saveProfile()" class="save-btn ion-margin-top">{{ 'ui.Save profile' | t }}</ion-button>
+        <ion-text color="success" *ngIf="msg"><p class="msg">{{ msg }}</p></ion-text>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Change password -->
+    <ion-card>
+      <ion-card-header><ion-card-title>{{ 'ui.Change password' | t }}</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <ion-item lines="inset">
+          <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
+          <ion-label position="stacked">{{ 'ui.Old password' | t }}</ion-label>
+          <ion-input type="password" autocomplete="off" [(ngModel)]="oldPwd"></ion-input>
+        </ion-item>
+        <ion-item lines="inset">
+          <ion-icon name="key-outline" slot="start" color="medium"></ion-icon>
+          <ion-label position="stacked">{{ 'ui.New password (min 8)' | t }}</ion-label>
+          <ion-input type="password" autocomplete="new-password" [(ngModel)]="newPwd" minlength="8"></ion-input>
+        </ion-item>
+        <ion-button expand="block" (click)="changePwd()" class="save-btn ion-margin-top">{{ 'ui.Change' | t }}</ion-button>
+        <ion-text color="success" *ngIf="pwdMsg"><p class="msg">{{ pwdMsg }}</p></ion-text>
+      </ion-card-content>
+    </ion-card>
+    </div>
+  </div>
+</ion-content>
+
+
+
+

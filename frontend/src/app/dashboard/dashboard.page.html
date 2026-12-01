@@ -1,0 +1,73 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      <span class="brand-title">Dashboard</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" fill="clear" color="medium">Logout</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="dashboard-bg">
+  <div class="container">
+  <div class="hero">
+    <h1>Welcome back 👋</h1>
+    <p>Here's your overview</p>
+  </div><!-- Stats grid -->
+    <div class="stats-grid">
+      <button type="button" class="stat-card" (click)="go('/tabs/notes')">
+        <div class="stat-icon"><ion-icon name="document-text-outline"></ion-icon></div>
+        <div class="stat-num">{{ stats().myNotesCount }}</div>
+        <div class="stat-label">My notes</div></button>
+      <button type="button" class="stat-card" (click)="go('/tabs/shared')">
+        <div class="stat-icon"><ion-icon name="share-social-outline"></ion-icon></div>
+        <div class="stat-num">{{ stats().sharedWithMeCount }}</div>
+        <div class="stat-label">Shared with me</div></button>
+      <button type="button" class="stat-card" (click)="go('/tabs/friends')">
+        <div class="stat-icon"><ion-icon name="people-outline"></ion-icon></div>
+        <div class="stat-num">{{ stats().friendsCount }}</div>
+        <div class="stat-label">Friends</div></button>
+    </div>
+
+    <!-- Chart card -->
+    <ion-card class="chart-card">
+      <ion-card-header><ion-card-title>Overview</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <div class="chart-wrap">
+          <canvas #chartCanvas></canvas>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Quick actions -->
+    <h2 class="section-title">Quick actions</h2>
+    <div class="actions-grid">
+      <button class="action-card" (click)="go('/tabs/notes')">
+        <ion-icon name="document-text-outline" class="action-icon"></ion-icon>
+        <span class="action-label">My Notes</span>
+      </button>
+      <button class="action-card" (click)="go('/tabs/calendar')">
+        <ion-icon name="calendar-outline" class="action-icon"></ion-icon>
+        <span class="action-label">Calendar</span>
+      </button>
+      <button class="action-card" (click)="go('/tabs/shared')">
+        <ion-icon name="share-social-outline" class="action-icon"></ion-icon>
+        <span class="action-label">Shared</span>
+      </button>
+      <button class="action-card" (click)="go('/tabs/friends')">
+        <ion-icon name="people-outline" class="action-icon"></ion-icon>
+        <span class="action-label">Friends</span>
+      </button>
+      <button class="action-card" (click)="go('/tabs/profile')">
+        <ion-icon name="person-outline" class="action-icon"></ion-icon>
+        <span class="action-label">Profile</span>
+      </button>
+      <button class="action-card" (click)="go('/tabs/notes')">
+        <ion-icon name="add-circle-outline" class="action-icon"></ion-icon>
+        <span class="action-label">New note</span>
+      </button>
+    </div>
+  </div>
+</ion-content>
+

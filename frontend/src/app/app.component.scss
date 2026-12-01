@@ -1,0 +1,23 @@
+.preferences {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: max(env(safe-area-inset-top), 6px) clamp(12px, 4vw, 36px) 6px;
+  background: var(--ion-toolbar-background);
+  color: var(--ion-toolbar-color);
+  border-block-end: 1px solid var(--ns-border);
+}
+.wordmark { font-weight: 800; letter-spacing: 0.02em; }
+.preferences-actions { display: flex; gap: 8px; }
+.preferences button {
+  background: var(--ns-bg);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius-sm);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  min-block-size: 44px;
+  padding-inline: 12px;
+}
+.app-view { flex: 1; min-block-size: 0; position: relative; }

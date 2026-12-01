@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" fill="clear" color="medium">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="brand-title">Shared with me</span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="shared-bg">
+  <div class="container">
+    <div *ngIf="notes.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="share-social-outline"></ion-icon>
+      </div>
+      <h3>Nothing shared yet</h3>
+      <p>Notes shared with you will appear here.</p>
+    </div>
+
+    <div class="notes-list" *ngIf="notes.length > 0">
+      <div class="note-card" *ngFor="let n of notes">
+        <div class="note-header">
+          <h2>{{ n.title }} <span *ngIf="n.isPinned" class="pin">📌</span></h2>
+          <span *ngIf="n.isDraft" class="draft-badge">Draft</span>
+        </div>
+        <p class="content">{{ n.contents }}</p>
+        <div class="meta">
+          <ion-chip color="medium" outline size="small">{{ n.noteType || 'text' }}</ion-chip>
+          <ion-chip color="medium" outline size="small">{{ n.visibility || 'private' }}</ion-chip>
+          <span class="num">#{{ n.userNoteNumber || n.noteID }}</span>
+        </div>
+        <div class="actions">
+          <ion-button size="small" color="warning" (click)="favorite(n.noteID)">
+            <ion-icon name="star-outline" slot="start"></ion-icon>
+            Favorite
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
