@@ -2,6 +2,7 @@ package com.notes.sharing.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,11 +22,16 @@ public class Note {
     private String title;
     @Column(length = 5000)
     private String contents;
+    // My own number inside my notes: 1, 2, 3... (noteID stays the global key).
+    private Integer userNoteNumber;
     private String noteType; // text, checklist, image
     private String color;
 
     @Builder.Default
     private Boolean isPinned = false;
+
+    @Builder.Default
+    private Boolean isDraft = false;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -37,6 +43,7 @@ public class Note {
     // Relations
     @OneToMany(mappedBy = "note", cascade = CascadeType.ALL)
     @Builder.Default
+    @JsonIgnore
     private List<NoteSharing> sharedWith = new ArrayList<>();
 
     @PrePersist

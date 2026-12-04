@@ -1,0 +1,88 @@
+.friends-bg {
+  --background: var(--ns-bg);
+}
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.request-card {
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.request-card ion-card-title {
+  font-weight: 700;
+  color: var(--ns-primary);
+}
+.send-btn {
+  --background: var(--ns-gradient);
+  --color: #fff;
+  font-weight: 700;
+  height: 44px;
+}
+.section {
+  margin-bottom: 24px;
+}
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ns-text);
+  margin: 0 0 12px;
+  padding: 0 4px;
+}
+.friend-item {
+  --background: var(--ion-card-background);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border: 1px solid #f1f5f9;
+}
+.friend-item .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ns-gradient);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  margin-inline-end: 12px;
+}
+.friend-item h2 {
+  font-weight: 700;
+  color: var(--ns-text);
+  font-size: 15px;
+}
+.friend-item p {
+  color: var(--ns-text-secondary);
+  font-size: 12px;
+  margin: 2px 0 0;
+}
+.empty {
+  color: var(--ns-text-secondary);
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 14px;
+}
+.brand-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.msg {
+  color: var(--ns-success);
+  font-size: 13px;
+  margin-top: 8px;
+  text-align: center;
+}
+.container { max-inline-size: 920px; margin-inline: auto; padding: clamp(14px, 4vw, 30px); }
+.page-intro { padding: clamp(20px, 5vw, 34px); border-radius: var(--ns-radius-xl); background: radial-gradient(ellipse at 90% 10%, #7343c6, transparent 65%), #30126a; color: white; margin-block-end: var(--ns-space-lg); }
+.page-intro h1 { margin: 0; font-size: clamp(1.55rem, 5vw, 2.2rem); }
+ion-card { margin-inline: 0; }
+ion-card-title { color: var(--ns-text); font-family: var(--ns-header-font); }
+ion-list { background: transparent; padding: 0; }
+.empty-state { border: 1px dashed var(--ns-border); border-radius: var(--ns-radius-lg); }
+.section { padding: var(--ns-space-lg); margin-block: var(--ns-space-lg); border-radius: var(--ns-radius-lg); border: 1px solid var(--ns-border); background: var(--ion-card-background); }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; }

@@ -1,0 +1,88 @@
+.login-bg {
+  --background: radial-gradient(ellipse at 50% 0%, #4c1d95, #20113d 55%, #110a1e);
+}
+
+.login-wrapper {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--ns-space-xl);
+  min-block-size: 100%;
+  padding: max(var(--ns-space-xl), env(safe-area-inset-top)) var(--ns-space-lg)
+    max(var(--ns-space-xl), env(safe-area-inset-bottom));
+}
+
+.brand { color: white; text-align: center; }
+.brand h1 { margin: var(--ns-space-md) 0 var(--ns-space-xs); }
+.brand p { margin: 0 0 var(--ns-space-sm); }
+.logo {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 60px;
+  block-size: 60px;
+  border-radius: var(--ns-radius-lg);
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 30px;
+}
+
+.login-card {
+  width: min(100%, 420px);
+  margin: 0;
+  padding: var(--ns-space-sm);
+  box-shadow: var(--ns-shadow-lg);
+}
+
+ion-card-title { color: var(--ns-text); font-family: var(--ns-header-font); }
+ion-item { --background: var(--ns-bg); }
+.main-btn { --background: var(--ns-gradient); min-height: 48px; }
+.switch-btn { margin-block-start: var(--ns-space-sm); }
+.error-msg { margin-block: var(--ns-space-md) 0; }
+
+.forgot-link {
+  text-align: right;
+  margin: 4px 0 8px;
+}
+.forgot-link ion-button {
+  --color: var(--ns-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 16px 0;
+  color: var(--ns-text-secondary);
+  font-size: 13px;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--ns-border);
+}
+.divider span {
+  padding: 0 12px;
+}
+
+.google-btn {
+  --border-color: var(--ns-border);
+  --color: var(--ns-text);
+  font-weight: 600;
+  min-height: 44px;
+}
+@media (min-width: 820px) {
+  .login-wrapper {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 7vw, 100px);
+    max-inline-size: 1150px;
+    margin-inline: auto;
+    padding-inline: 40px;
+  }
+
+  .brand { justify-self: start; text-align: start; }
+  .brand h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.12; }
+  .brand .tagline { font-size: 1.2rem; }
+  .logo { inline-size: 76px; block-size: 76px; font-size: 38px; }
+}

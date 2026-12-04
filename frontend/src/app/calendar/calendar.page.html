@@ -1,0 +1,78 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" fill="clear" color="medium">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="brand-title">{{ 'calendar.title' | t }}</span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="calendar-bg">
+  <div class="container">
+    <header class="page-intro"><h1>{{ 'calendar.title' | t }}</h1></header>
+    <!-- Date range picker -->
+    <ion-card class="date-card">
+      <ion-card-header>
+        <ion-card-title>{{ 'ui.Select date range' | t }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="date-row">
+          <ion-item lines="inset" class="date-item">
+            <ion-label position="stacked">{{ 'ui.From' | t }}</ion-label>
+            <ion-input type="datetime-local" [(ngModel)]="from"></ion-input>
+          </ion-item>
+          <ion-item lines="inset" class="date-item">
+            <ion-label position="stacked">{{ 'ui.To' | t }}</ion-label>
+            <ion-input type="datetime-local" [(ngModel)]="to"></ion-input>
+          </ion-item>
+        </div>
+        <ion-button expand="block" (click)="load()" [disabled]="loading" class="load-btn ion-margin-top">
+          <ion-icon name="search-outline" slot="start"></ion-icon>{{ 'ui.Load notes' | t }}</ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-text color="danger" *ngIf="error">
+      <p class="error-msg" role="alert">{{ error | t }}</p>
+    </ion-text>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-state" role="status">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>{{ 'ui.Loading...' | t }}</p>
+    </div>
+
+    <!-- Empty state -->
+    <div *ngIf="!loading && !error && notes.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="calendar-outline"></ion-icon>
+      </div>
+      <h3>{{ 'ui.No upcoming notes' | t }}</h3>
+      <p>{{ 'ui.No notes in this date range.' | t }}</p>
+    </div>
+
+    <!-- Notes list -->
+    <ion-list *ngIf="!loading && !error && notes.length > 0" lines="none" class="notes-list">
+      <ion-item *ngFor="let n of notes" class="note-card">
+        <ion-label>
+          <div class="note-header">
+            <h2>{{ n.title }} <span *ngIf="n.isPinned" class="pin">📌</span></h2>
+          </div>
+          <p class="content">{{ n.contents }}</p>
+          <div class="meta">
+            <ion-chip color="medium" outline size="small">{{ n.noteType || 'text' }}</ion-chip>
+            <ion-chip color="medium" outline size="small">{{ n.visibility || 'private' }}</ion-chip>
+          </div>
+          <p class="date-range">
+            <ion-icon name="time-outline"></ion-icon>
+            {{ fmt(n.createdAt) }} → {{ fmt(n.updatedAt) }}
+          </p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>
+
