@@ -104,7 +104,12 @@ public class SharingService {
     @Transactional(readOnly = true)
     public List<NoteResponse> sharedWithMe(Long userId) {
         return sharingRepository.findByUser_UserID(userId).stream()
-                .map(s -> noteMapper.toResponse(s.getNote()))
+                .map(s -> {
+                    NoteResponse r = noteMapper.toResponse(s.getNote());
+                    r.setPermission(s.getPermission());
+                    r.setIsFavorite(Boolean.TRUE.equals(s.getIsFavorite()));
+                    return r;
+                })
                 .toList();
     }
 

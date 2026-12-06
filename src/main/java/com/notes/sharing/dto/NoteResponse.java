@@ -17,4 +17,10 @@ public class NoteResponse {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String visibility;
+    private LocalDateTime startDate;
+    private LocalDateTime endDate;
+    private String ownerUsername;
+    // Only filled for notes shared with the requester (shared-with-me).
+    private String permission;
+    private Boolean isFavorite;
 }

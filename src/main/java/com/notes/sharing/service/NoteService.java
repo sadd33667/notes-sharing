@@ -78,7 +78,8 @@ public class NoteService {
 
     @Transactional
     public NoteResponse updateNote(Long noteId, Long requesterId, String title, String contents,
-                                  String noteType, String visibility, String color, Boolean isDraft) {
+                                  String noteType, String visibility, String color, Boolean isDraft,
+                                  LocalDateTime startDate, LocalDateTime endDate) {
         Note note = noteRepository.findById(noteId)
                 .orElseThrow(() -> new SystemException(ErrorCode.NOTE_NOT_FOUND, "Note not found: " + noteId));
 
@@ -98,6 +99,8 @@ public class NoteService {
             if (visibility != null && !visibility.isBlank()) note.setVisibility(visibility);
             if (color != null) note.setColor(color.isBlank() ? null : color);
             if (isDraft != null) note.setIsDraft(isDraft);
+            if (startDate != null) note.setStartDate(startDate);
+            if (endDate != null) note.setEndDate(endDate);
         }
         Note saved = noteRepository.save(note);
         log.info("Note {} updated by user {}", noteId, requesterId);

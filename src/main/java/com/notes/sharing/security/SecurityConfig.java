@@ -43,7 +43,11 @@ public class SecurityConfig {
         // Allow any localhost port (Ionic dev server may pick 8100, 8101, ...)
         config.setAllowedOriginPatterns(List.of(
             "http://localhost:*",
-            "http://127.0.0.1:*"
+            "http://127.0.0.1:*",
+            // Android app (Capacitor WebView)
+            "http://localhost",
+            "https://localhost",
+            "capacitor://localhost"
         ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));

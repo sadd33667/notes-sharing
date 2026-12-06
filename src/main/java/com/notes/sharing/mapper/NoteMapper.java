@@ -13,6 +13,7 @@ public class NoteMapper {
                 .noteID(n.getNoteID())
                 .userNoteNumber(n.getUserNoteNumber())
                 .ownerId(n.getOwner().getUserID())
+                .ownerUsername(n.getOwner().getUsername())
                 .title(n.getTitle())
                 .contents(n.getContents())
                 .noteType(n.getNoteType())
@@ -22,6 +23,8 @@ public class NoteMapper {
                 .createdAt(n.getCreatedAt())
                 .updatedAt(n.getUpdatedAt())
                 .visibility(n.getVisibility())
+                .startDate(n.getStartDate())
+                .endDate(n.getEndDate())
                 .build();
     }
 }

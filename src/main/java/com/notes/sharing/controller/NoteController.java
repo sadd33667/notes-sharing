@@ -44,7 +44,8 @@ public class NoteController {
             @CurrentUserId Long userId) {
         Long requesterId = userId;
         return ResponseEntity.ok(noteService.updateNote(id, requesterId, body.getTitle(), body.getContents(),
-                body.getNoteType(), body.getVisibility(), body.getColor(), body.getIsDraft()));
+                body.getNoteType(), body.getVisibility(), body.getColor(), body.getIsDraft(),
+                body.getStartDate(), body.getEndDate()));
     }
 
     @DeleteMapping("/{id}")
