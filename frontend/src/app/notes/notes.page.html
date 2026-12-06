@@ -1,0 +1,191 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      <span class="brand-title">{{ 'ui.My Notes' | t }}</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" fill="clear" color="medium">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" (ionInput)="filterNotes()" [placeholder]="'ui.Search notes...' | t" show-clear-button="focus"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="notes-bg">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content pulling-text="Pull to refresh" refreshing-text="Refreshing..."></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="container">
+    <div class="library-tools">
+      <h1>{{ 'notes.title' | t }}</h1>
+      <ion-button (click)="openCreate()" class="new-note">
+        <ion-icon name="add" slot="start" aria-hidden="true"></ion-icon>
+        {{ 'notes.newNote' | t }}
+      </ion-button>
+    </div>
+    <p *ngIf="error" class="error-msg" role="alert">{{ error }}</p>
+    <!-- Draft filter chips -->
+    <div class="filter-chips">
+      <ion-chip [color]="draftFilter() === 'all' ? 'primary' : 'medium'" (click)="setDraftFilter('all')" [outline]="draftFilter() !== 'all'">{{ 'ui.All' | t }}</ion-chip>
+      <ion-chip [color]="draftFilter() === 'published' ? 'primary' : 'medium'" (click)="setDraftFilter('published')" [outline]="draftFilter() !== 'published'">{{ 'ui.Published' | t }}</ion-chip>
+      <ion-chip [color]="draftFilter() === 'draft' ? 'warning' : 'medium'" (click)="setDraftFilter('draft')" [outline]="draftFilter() !== 'draft'">{{ 'ui.Drafts' | t }}</ion-chip>
+    </div>
+
+    <!-- Type filter chips -->
+    <div class="filter-chips">
+      <ion-chip [color]="typeFilter() === '' ? 'primary' : 'medium'" (click)="setTypeFilter('')" [outline]="typeFilter() !== ''">{{ 'ui.All types' | t }}</ion-chip>
+      <ion-chip [color]="typeFilter() === 'text' ? 'primary' : 'medium'" (click)="setTypeFilter('text')" [outline]="typeFilter() !== 'text'">{{ 'ui.Text' | t }}</ion-chip>
+      <ion-chip [color]="typeFilter() === 'reminder' ? 'primary' : 'medium'" (click)="setTypeFilter('reminder')" [outline]="typeFilter() !== 'reminder'">{{ 'ui.Reminder' | t }}</ion-chip>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <span class="stat-chip">{{ 'notes.total' | t }} · {{ notesCount() }}</span>
+    </div>
+
+    <!-- Empty state -->
+    <p *ngIf="loading" role="status">{{ 'common.loading' | t }}</p>
+    <div *ngIf="loadFailed" role="alert">
+      <p class="error-msg">{{ 'common.loadError' | t }}</p>
+      <ion-button fill="outline" (click)="load()">{{ 'common.retry' | t }}</ion-button>
+    </div>
+    <div *ngIf="!loading && !loadFailed && filteredNotes().length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="document-text-outline"></ion-icon>
+      </div>
+      <h3>{{ (notesCount() ? 'notes.noResults' : 'notes.empty') | t }}</h3>
+    </div>
+
+    <!-- Notes list with swipe -->
+    <ion-list *ngIf="filteredNotes().length > 0" class="notes-list" lines="none">
+      <ion-item-sliding *ngFor="let n of filteredNotes()">
+        <ion-item class="note-card" button (click)="viewNote(n)">
+          <ion-label>
+            <div class="note-header">
+              <h2>{{ n.title }}</h2>
+              <span *ngIf="n.isPinned" class="pin-badge">📌</span>
+              <span *ngIf="n.isDraft" class="draft-badge">{{ 'ui.Draft' | t }}</span>
+            </div>
+            <p class="content">{{ n.contents }}</p>
+            <div class="meta">
+              <ion-chip color="medium" outline size="small">{{ n.noteType || 'text' }}</ion-chip>
+              <ion-chip color="medium" outline size="small">{{ n.visibility || 'private' }}</ion-chip>
+              <span class="num">#{{ n.userNoteNumber || n.noteID }}</span>
+            </div>
+          </ion-label>
+          <div slot="end" class="note-actions">
+            <ion-button size="small" fill="clear" color="warning" (click)="togglePin(n); $event.stopPropagation()">
+              <ion-icon [name]="n.isPinned ? 'pin' : 'pin-outline'"></ion-icon>
+            </ion-button>
+            <ion-button size="small" fill="clear" color="tertiary" (click)="openShare(n); $event.stopPropagation()">
+              <ion-icon name="share-social-outline"></ion-icon>
+            </ion-button>
+            <ion-button size="small" fill="clear" color="danger" (click)="remove(n.noteID); $event.stopPropagation()">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-item>
+        <ion-item-options side="end">
+          <ion-item-option color="warning" (click)="togglePin(n)">
+            <ion-icon name="pin-outline" slot="icon-only"></ion-icon>
+            {{ n.isPinned ? 'Unpin' : 'Pin' }}
+          </ion-item-option>
+          <ion-item-option color="tertiary" (click)="openShare(n)">
+            <ion-icon name="share-social-outline" slot="icon-only"></ion-icon>{{ 'ui.Share' | t }}</ion-item-option>
+          <ion-item-option color="danger" (click)="remove(n.noteID)">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>{{ 'ui.Delete' | t }}</ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+  </div>
+
+  <!-- Create modal -->
+  <div *ngIf="createOpen" class="modal-overlay" (click)="closeCreate()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <h3>{{ 'ui.New note' | t }}</h3>
+      <ion-item lines="inset">
+        <ion-label position="stacked">{{ 'ui.Title' | t }}</ion-label>
+        <ion-input [(ngModel)]="newTitle" name="title" placeholder="What's on your mind?"></ion-input>
+      </ion-item>
+      <ion-item lines="inset">
+        <ion-label position="stacked">{{ 'ui.Content' | t }}</ion-label>
+        <ion-textarea [(ngModel)]="newContent" name="content" placeholder="Write something..." rows="4"></ion-textarea>
+      </ion-item>
+      <div class="row">
+        <ion-item lines="none" class="half">
+          <ion-label>{{ 'ui.Type' | t }}</ion-label>
+          <select [(ngModel)]="newType" class="perm-select">
+            <option value="text">{{ 'ui.Text' | t }}</option>
+            <option value="reminder">{{ 'ui.Reminder' | t }}</option>
+          </select>
+        </ion-item>
+        <ion-item lines="none" class="half">
+          <ion-label>{{ 'ui.Visibility' | t }}</ion-label>
+          <select [(ngModel)]="newVisibility" class="perm-select">
+            <option value="private">{{ 'ui.Private' | t }}</option>
+            <option value="public">{{ 'ui.Public' | t }}</option>
+          </select>
+        </ion-item>
+      </div>
+      <ion-item lines="inset">
+        <ion-label position="stacked">{{ 'ui.Color (optional)' | t }}</ion-label>
+        <ion-input [(ngModel)]="newColor" name="color" placeholder="#hex"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="draft-toggle">
+        <ion-label>{{ 'ui.Save as draft' | t }}</ion-label>
+        <ion-toggle [(ngModel)]="newIsDraft"></ion-toggle>
+      </ion-item>
+      <ion-item lines="inset">
+        <ion-label position="stacked">Start date (optional)</ion-label>
+        <ion-input type="datetime-local" [(ngModel)]="newStartDate" name="startDate"></ion-input>
+      </ion-item>
+      <ion-item lines="inset">
+        <ion-label position="stacked">End date (optional)</ion-label>
+        <ion-input type="datetime-local" [(ngModel)]="newEndDate" name="endDate"></ion-input>
+      </ion-item>
+      <ion-button expand="block" (click)="create()" class="ion-margin-top create-btn">{{ 'ui.Create note' | t }}</ion-button>
+      <ion-text color="danger" *ngIf="createMsg"><p class="error-msg">{{ createMsg }}</p></ion-text>
+      <ion-button fill="clear" (click)="closeCreate()" class="ion-margin-top">{{ 'ui.Cancel' | t }}</ion-button>
+    </div>
+  </div>
+
+  <!-- Share modal -->
+  <div *ngIf="shareOpen" class="modal-overlay" (click)="closeShare()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <h3>{{ 'ui.Share note' | t }}</h3>
+      <div class="search-row">
+        <ion-input [(ngModel)]="shareQuery" [placeholder]="'ui.Search username...' | t" class="search-input"></ion-input>
+        <ion-button (click)="doSearch()">{{ 'ui.Search' | t }}</ion-button>
+      </div>
+      <div *ngIf="shareResults.length" class="results">
+        <ion-item *ngFor="let u of shareResults" (click)="selectUser(u)" button detail>
+          <ion-label>{{ u.username }} (id {{ u.userID }})</ion-label>
+        </ion-item>
+      </div>
+      <p *ngIf="shareSelectedId" class="selected">Selected: {{ shareSelectedName }} (id {{ shareSelectedId }})</p>
+      <ion-item lines="none">
+        <ion-label>{{ 'ui.Permission' | t }}</ion-label>
+        <select [(ngModel)]="sharePerm" class="perm-select">
+          <option value="view">{{ 'ui.View' | t }}</option>
+          <option value="edit">{{ 'ui.Edit' | t }}</option>
+        </select>
+      </ion-item>
+      <ion-button expand="block" (click)="doShare()" class="ion-margin-top">{{ 'ui.Share' | t }}</ion-button>
+      <ion-text color="danger" *ngIf="shareMsg"><p class="share-msg">{{ shareMsg }}</p></ion-text>
+      <ion-button fill="clear" (click)="closeShare()" class="ion-margin-top">{{ 'ui.Close' | t }}</ion-button>
+    </div>
+  </div>
+  <div *ngIf="selectedNote as note" class="modal-overlay" (click)="selectedNote = null" (keydown.escape)="selectedNote = null">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="note-detail-title" (click)="$event.stopPropagation()">
+      <h3 id="note-detail-title">{{ note.title }}</h3>
+      <p class="detail-content">{{ note.contents }}</p>
+      <ion-button fill="clear" (click)="selectedNote = null">{{ 'common.close' | t }}</ion-button>
+    </section>
+  </div>
+</ion-content>
+
+

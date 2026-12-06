@@ -1,0 +1,23 @@
+<ion-app>
+  <header class="preferences">
+    <span class="wordmark">NoteShare</span>
+    <div class="preferences-actions">
+      <button type="button" (click)="toggleLanguage()" lang="en" *ngIf="i18n.current === 'ar'">English</button>
+      <button type="button" (click)="toggleLanguage()" lang="ar" *ngIf="i18n.current !== 'ar'">العربية</button>
+      <button type="button" (click)="toggleTheme()" [attr.aria-pressed]="darkTheme">
+        {{ (darkTheme ? 'ui.Light' : 'ui.Dark') | t }}
+      </button>
+    </div>
+  </header>
+  <div class="app-view"><ion-router-outlet></ion-router-outlet></div>
+
+  <!-- Global error toast -->
+  <ion-toast
+    [isOpen]="errorVisible"
+    [message]="errorMessage || ''"
+    duration="3000"
+    color="danger"
+    position="top"
+    (didDismiss)="onToastDismiss()">
+  </ion-toast>
+</ion-app>

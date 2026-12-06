@@ -1,0 +1,75 @@
+.shared-bg {
+  --background: #f8fafc;
+}
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  color: #64748b;
+}
+.empty-state .empty-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+  color: #7C3AED;
+}
+.empty-state h3 {
+  margin: 0 0 4px;
+  color: #1e293b;
+  font-weight: 700;
+  font-size: 18px;
+}
+.empty-state p {
+  margin: 0;
+  font-size: 14px;
+}
+.notes-list {
+  background: transparent;
+  padding: 0;
+}
+.note-card {
+  --background: #ffffff;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  border: 1px solid #f1f5f9;
+}
+.note-card h2 {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 16px;
+}
+.note-card .content {
+  color: #475569;
+  font-size: 14px;
+  margin: 4px 0 8px;
+}
+.note-card .meta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.note-card .meta ion-chip {
+  --background: #f1f5f9;
+  --color: #475569;
+  font-size: 11px;
+  height: 22px;
+}
+.note-card .meta .num {
+  color: #94a3b8;
+  font-size: 11px;
+}
+.note-card .actions {
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+.brand-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
