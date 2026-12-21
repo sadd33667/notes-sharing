@@ -1,0 +1,68 @@
+.chip-sep { inline-size: 1px; align-self: stretch; margin-inline: 4px; background: var(--ns-border); }
+
+.notes-grid {
+  display: grid;
+  gap: var(--ns-space-md);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.note-card {
+  --note-accent: var(--ns-primary-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 8px;
+  border: 1px solid var(--ns-border);
+  border-inline-start: 4px solid var(--note-accent);
+  border-radius: var(--ns-radius-lg);
+  background: var(--ion-card-background);
+  box-shadow: var(--ns-shadow-xs);
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.15s;
+  animation: fadeIn 0.2s ease-out both;
+}
+.note-head { display: flex; align-items: flex-start; gap: 8px; }
+.note-head h2 { flex: 1; margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--ns-text); overflow-wrap: anywhere; }
+.pin-icon { color: var(--ion-color-warning); font-size: 16px; flex-shrink: 0; }
+.content {
+  margin: 0;
+  color: var(--ns-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.note-card.expanded .content { display: block; -webkit-line-clamp: unset; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.num { margin-inline-start: auto; color: var(--ns-text-secondary); font-size: 0.75rem; font-weight: 600; }
+.note-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: auto;
+  padding-block-start: 4px;
+  border-block-start: 1px solid var(--ns-border);
+}
+.note-actions ion-button { margin: 0; }
+
+@media (hover: hover) {
+  .note-card:hover { box-shadow: var(--ns-shadow-md); transform: translateY(-2px); }
+}
+
+/* Modals */
+.color-row { display: flex; align-items: center; gap: 8px; margin-block-end: var(--ns-space-md); font-size: 0.82rem; font-weight: 700; color: var(--ns-text-secondary); }
+.color-row span { margin-inline-end: 4px; }
+.swatch { inline-size: 26px; block-size: 26px; border-radius: 50%; border: 2px solid var(--ns-border); cursor: pointer; }
+.swatch.active { border-color: var(--ns-text); box-shadow: 0 0 0 2px var(--ion-card-background) inset; }
+
+.search-row { display: flex; align-items: flex-end; gap: 8px; }
+.search-row .ns-field { flex: 1; }
+.search-row ion-button { margin: 0 0 var(--ns-space-md); block-size: 44px; }
+.user-row { inline-size: 100%; font: inherit; text-align: start; cursor: pointer; }
+.user-row.selected { border-color: var(--ns-primary); background: var(--ns-lavender); }
+.perm { margin-block-start: var(--ns-space-md); }
+
+[dir="auto"] { text-align: start; unicode-bidi: plaintext; }

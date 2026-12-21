@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'dashboard.home' | t }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="go('/tabs/notifications')" fill="clear" color="medium" class="bell" [attr.aria-label]="'notif.title' | t">
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+        <span class="badge" *ngIf="unread() > 0">{{ unread() > 9 ? '9+' : unread() }}</span>
+      </ion-button>
+      <ion-button (click)="logout()" fill="clear" color="medium" aria-label="Logout">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ns-page">
+  <div class="ns-container">
+    <section class="ns-hero">
+      <div>
+        <h1>{{ 'ui.Welcome back' | t }} 👋</h1>
+        <p>{{ 'dashboard.workspace' | t }}</p>
+      </div>
+      <ion-button (click)="go('/tabs/notes?new=1')">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        {{ 'ui.New note' | t }}
+      </ion-button>
+    </section>
+
+    <div class="stats-grid">
+      <button class="stat-card" (click)="go('/tabs/notes')">
+        <span class="stat-icon"><ion-icon name="document-text-outline"></ion-icon></span>
+        <span class="stat-num">{{ stats().myNotesCount }}</span>
+        <span class="stat-label">{{ 'notes.title' | t }}</span>
+      </button>
+      <button class="stat-card" (click)="go('/tabs/shared')">
+        <span class="stat-icon"><ion-icon name="share-social-outline"></ion-icon></span>
+        <span class="stat-num">{{ stats().sharedWithMeCount }}</span>
+        <span class="stat-label">{{ 'shared.title' | t }}</span>
+      </button>
+      <button class="stat-card" (click)="go('/tabs/friends')">
+        <span class="stat-icon"><ion-icon name="people-outline"></ion-icon></span>
+        <span class="stat-num">{{ stats().friendsCount }}</span>
+        <span class="stat-label">{{ 'dashboard.friends' | t }}</span>
+      </button>
+    </div>
+
+    <div class="ns-grid-2">
+      <section class="ns-panel">
+        <h2 class="ns-panel-title">
+          <ion-icon name="time-outline"></ion-icon>
+          {{ 'dashboard.recent' | t }}
+          <button class="link-btn" (click)="go('/tabs/notes')">{{ 'dashboard.viewAll' | t }}</button>
+        </h2>
+        <div *ngIf="loading()" class="ns-loading"><ion-spinner name="crescent"></ion-spinner></div>
+        <div *ngIf="!loading() && recentNotes().length === 0" class="ns-empty-state">
+          <ion-icon name="document-text-outline" class="ns-empty-icon"></ion-icon>
+          <h3>{{ 'ui.No notes yet' | t }}</h3>
+          <p>{{ 'ui.Create your first note' | t }}</p>
+        </div>
+        <button *ngFor="let n of recentNotes()" class="ns-row recent-row" (click)="go('/tabs/notes')">
+          <span class="dot" [style.background]="n.color || 'var(--ns-primary-soft)'"></span>
+          <span class="ns-row-main">
+            <h3 dir="auto">{{ n.title }}</h3>
+            <p dir="auto">{{ n.contents || '—' }}</p>
+          </span>
+          <span class="ns-tag" *ngIf="n.isPinned"><ion-icon name="bookmark-outline"></ion-icon></span>
+        </button>
+      </section>
+
+      <section class="ns-panel">
+        <h2 class="ns-panel-title">
+          <ion-icon name="trending-up-outline"></ion-icon>
+          {{ 'ui.Quick actions' | t }}
+        </h2>
+        <div class="actions-grid">
+          <button class="action-card" (click)="go('/tabs/notes')">
+            <ion-icon name="document-text-outline"></ion-icon>
+            <span>{{ 'notes.title' | t }}</span>
+          </button>
+          <button class="action-card" (click)="go('/tabs/shared')">
+            <ion-icon name="share-social-outline"></ion-icon>
+            <span>{{ 'shared.title' | t }}</span>
+          </button>
+          <button class="action-card" (click)="go('/tabs/calendar')">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span>{{ 'calendar.title' | t }}</span>
+          </button>
+          <button class="action-card" (click)="go('/tabs/profile')">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>{{ 'profile.title' | t }}</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+</ion-content>

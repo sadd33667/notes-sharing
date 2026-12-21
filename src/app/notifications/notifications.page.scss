@@ -1,0 +1,20 @@
+.list { display: grid; gap: var(--ns-space-sm); }
+.notif { inline-size: 100%; font: inherit; text-align: start; cursor: pointer; margin: 0 !important; }
+.notif.unread { border-color: var(--ns-primary-soft); background: var(--ns-lavender); }
+.notif h3 { font-weight: 500; line-height: 1.5; }
+.who { font-weight: 800; }
+.note-title { font-weight: 700; color: var(--ns-primary); }
+.notif-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ns-lavender);
+  color: var(--ns-primary);
+  font-size: 19px;
+}
+.notif.unread .notif-icon { background: var(--ns-primary); color: #fff; }
+.dot { inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--ns-primary); flex-shrink: 0; }
+@media (hover: hover) { .notif:hover { border-color: var(--ns-primary-soft); } }

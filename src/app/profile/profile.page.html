@@ -1,0 +1,100 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'profile.title' | t }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ns-page">
+  <div class="ns-container">
+    <section class="ns-hero identity">
+      <div class="identity-main">
+        <label class="avatar-picker" [attr.aria-label]="'profile.chooseAvatar' | t">
+          <span class="ns-avatar lg">
+            <img *ngIf="avatar(); else initial" [src]="avatar()" alt="" />
+            <ng-template #initial>{{ (profile().username || '?')[0].toUpperCase() }}</ng-template>
+          </span>
+          <span class="avatar-badge"><ion-icon name="camera-outline"></ion-icon></span>
+          <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onPhotoSelected($event)" hidden />
+        </label>
+        <div class="identity-details">
+          <h1>{{ profile().username || '—' }}</h1>
+          <p>{{ profile().email }}</p>
+          <span class="tag" *ngIf="profile().userTag">#{{ profile().userTag }}</span>
+        </div>
+      </div>
+      <ion-button fill="outline" (click)="logout()">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        {{ 'common.logout' | t }}
+      </ion-button>
+    </section>
+
+    <div class="ns-grid-2">
+      <section class="ns-panel">
+        <h2 class="ns-panel-title"><ion-icon name="person-outline"></ion-icon>{{ 'ui.Edit profile' | t }}</h2>
+        <form (ngSubmit)="saveProfile()">
+          <label class="ns-field">
+            <span>{{ 'ui.Bio' | t }}</span>
+            <textarea name="bio" rows="3" [ngModel]="profile().bio" (ngModelChange)="setField('bio', $event)" placeholder="About you"></textarea>
+          </label>
+          <label class="ns-field">
+            <span>{{ 'ui.Phone' | t }}</span>
+            <input name="phone" type="tel" [ngModel]="profile().phoneNumber" (ngModelChange)="setField('phoneNumber', $event)" placeholder="+970..." />
+          </label>
+          <div class="ns-field">
+            <span>{{ 'ui.Photo' | t }}</span>
+            <div class="photo-row">
+              <span class="ns-avatar">
+                <img *ngIf="avatar(); else initial2" [src]="avatar()" alt="" />
+                <ng-template #initial2>{{ (profile().username || '?')[0].toUpperCase() }}</ng-template>
+              </span>
+              <label class="photo-btn">
+                <ion-icon name="camera-outline"></ion-icon>
+                {{ 'profile.chooseAvatar' | t }}
+                <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onPhotoSelected($event)" hidden />
+              </label>
+              <button type="button" class="photo-remove" *ngIf="localAvatar()" (click)="removePhoto()" [attr.aria-label]="'profile.removeAvatar' | t">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </div>
+            <small class="photo-hint" *ngIf="localAvatar() && !avatarError()">{{ 'profile.avatarLocal' | t }}</small>
+            <small class="photo-hint error" *ngIf="avatarError()">{{ 'profile.avatarError' | t }}</small>
+          </div>
+          <label class="ns-field">
+            <span>{{ 'ui.Secondary email' | t }}</span>
+            <input name="email2" type="email" [ngModel]="profile().secondaryEmail" (ngModelChange)="setField('secondaryEmail', $event)" placeholder="alt@example.com" />
+          </label>
+          <ion-button expand="block" type="submit">{{ 'common.save' | t }}</ion-button>
+          <p class="ns-msg" [class.error]="msg() !== 'Saved!'" *ngIf="msg()">{{ msg() }}</p>
+        </form>
+      </section>
+
+      <div class="side-col">
+        <section class="ns-panel">
+          <h2 class="ns-panel-title"><ion-icon name="notifications-outline"></ion-icon>{{ 'ui.Settings' | t }}</h2>
+          <label class="ns-check">
+            <input type="checkbox" [ngModel]="settings().notificationsEnabled" (ngModelChange)="setSetting('notificationsEnabled', $event)" />
+            {{ 'ui.Notifications' | t }}
+          </label>
+          <ion-button expand="block" fill="outline" (click)="saveSettings()">{{ 'ui.Save settings' | t }}</ion-button>
+          <p class="ns-msg" [class.error]="setMsg() !== 'Saved!'" *ngIf="setMsg()">{{ setMsg() }}</p>
+        </section>
+
+        <section class="ns-panel">
+          <h2 class="ns-panel-title"><ion-icon name="lock-closed-outline"></ion-icon>{{ 'ui.Change password' | t }}</h2>
+          <form (ngSubmit)="changePwd()">
+            <label class="ns-field">
+              <span>{{ 'ui.Old password' | t }}</span>
+              <input name="old" type="password" [(ngModel)]="oldPwd" autocomplete="current-password" />
+            </label>
+            <label class="ns-field">
+              <span>{{ 'ui.New password (min 8)' | t }}</span>
+              <input name="new" type="password" [(ngModel)]="newPwd" minlength="8" autocomplete="new-password" />
+            </label>
+            <ion-button expand="block" fill="outline" type="submit" [disabled]="!oldPwd() || newPwd().length < 8">{{ 'ui.Change' | t }}</ion-button>
+            <p class="ns-msg" [class.error]="pwdMsg() !== 'Password changed!'" *ngIf="pwdMsg()">{{ pwdMsg() }}</p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,19 @@
+.range { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ns-space-md); }
+.range .ns-field { flex: 1 1 200px; margin: 0; }
+.range ion-button { margin: 0; min-block-size: 44px; }
+
+.timeline { display: grid; gap: var(--ns-space-sm); }
+.event { --note-accent: var(--ns-primary-soft); border-inline-start: 4px solid var(--note-accent); align-items: flex-start; }
+.event + .event { margin: 0; }
+.event-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  flex-shrink: 0;
+  border-radius: var(--ns-radius-sm);
+  background: var(--ns-lavender);
+  color: var(--ns-primary);
+  font-size: 18px;
+}
+.when { color: var(--ns-primary) !important; font-weight: 700; margin-block-start: 6px !important; }

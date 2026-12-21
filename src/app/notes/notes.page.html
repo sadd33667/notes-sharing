@@ -1,0 +1,181 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'ui.My Notes' | t }}</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event ?? '')" [placeholder]="'ui.Search notes...' | t"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ns-page">
+  <div class="ns-container">
+    <section class="ns-hero">
+      <div>
+        <h1>{{ 'ui.My Notes' | t }}</h1>
+        <p>{{ notesCount() }} {{ 'ui.notes in your library' | t }}</p>
+      </div>
+      <ion-button (click)="openCreate()">
+        <ion-icon slot="start" name="add"></ion-icon>
+        {{ 'ui.New note' | t }}
+      </ion-button>
+    </section>
+
+    <div class="ns-chips">
+      <button class="ns-chip" [class.active]="typeFilter() === 'all'" (click)="setTypeFilter('all')">{{ 'ui.All' | t }}</button>
+      <button class="ns-chip" [class.active]="typeFilter() === 'text'" (click)="setTypeFilter('text')">{{ 'ui.Text' | t }}</button>
+      <button class="ns-chip" [class.active]="typeFilter() === 'reminder'" (click)="setTypeFilter('reminder')">{{ 'ui.Reminder' | t }}</button>
+      <span class="chip-sep"></span>
+      <button class="ns-chip" [class.active]="draftFilter() === 'published'" (click)="setDraftFilter(draftFilter() === 'published' ? 'all' : 'published')">{{ 'ui.Published' | t }}</button>
+      <button class="ns-chip" [class.active]="draftFilter() === 'draft'" (click)="setDraftFilter(draftFilter() === 'draft' ? 'all' : 'draft')">{{ 'ui.Drafts' | t }}</button>
+    </div>
+
+    <div *ngIf="loading()" class="ns-loading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <span>{{ 'common.loading' | t }}</span>
+    </div>
+
+    <div *ngIf="!loading() && error()" class="ns-msg error">
+      {{ error() }}
+      <ion-button size="small" fill="clear" (click)="load()">{{ 'common.retry' | t }}</ion-button>
+    </div>
+
+    <div *ngIf="!loading() && !error() && filteredNotes().length === 0" class="ns-empty-state">
+      <ion-icon name="document-text-outline" class="ns-empty-icon"></ion-icon>
+      <h3>{{ (notesCount() === 0 ? 'ui.No notes yet' : 'notes.noResults') | t }}</h3>
+      <p *ngIf="notesCount() === 0">{{ 'ui.Create your first note' | t }}</p>
+    </div>
+
+    <div class="notes-grid" *ngIf="!loading() && filteredNotes().length > 0">
+      <article *ngFor="let n of filteredNotes()" class="note-card" [class.expanded]="expandedId() === n.noteID"
+               [style.--note-accent]="n.color || null" (click)="toggleExpand(n.noteID)">
+        <header class="note-head">
+          <h2 dir="auto">{{ n.title }}</h2>
+          <ion-icon *ngIf="n.isPinned" name="pin" class="pin-icon"></ion-icon>
+        </header>
+        <p class="content" dir="auto">{{ n.contents || '—' }}</p>
+        <div class="meta">
+          <span class="ns-tag primary">{{ (n.noteType === 'reminder' ? 'ui.Reminder' : 'ui.Text') | t }}</span>
+          <span class="ns-tag">{{ ('ui.vis.' + (n.visibility || 'private')) | t }}</span>
+          <span class="ns-tag warning" *ngIf="n.isDraft">{{ 'ui.Draft' | t }}</span>
+          <span class="num">#{{ n.userNoteNumber || n.noteID }}</span>
+        </div>
+        <footer class="note-actions" (click)="$event.stopPropagation()">
+          <ion-button fill="clear" size="small" [color]="n.isPinned ? 'warning' : 'medium'" (click)="togglePin(n.noteID)" [attr.aria-label]="'ui.Pin' | t">
+            <ion-icon slot="icon-only" [name]="n.isPinned ? 'pin' : 'pin-outline'"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" size="small" color="medium" (click)="openEdit(n)" [attr.aria-label]="'ui.Edit note' | t">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" size="small" color="primary" (click)="openShare(n.noteID)" [attr.aria-label]="'ui.Share' | t">
+            <ion-icon slot="icon-only" name="share-social-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" size="small" color="danger" (click)="remove(n.noteID)" [attr.aria-label]="'ui.Delete' | t">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="openCreate()" [attr.aria-label]="'ui.New note' | t">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Create note -->
+  <div class="ns-modal-overlay" slot="fixed" *ngIf="createOpen()" (click)="closeCreate()">
+    <form class="ns-modal" (click)="$event.stopPropagation()" (ngSubmit)="create()">
+      <h2>{{ (editingId() ? 'ui.Edit note' : 'ui.New note') | t }}</h2>
+      <label class="ns-field">
+        <span>{{ 'ui.Title' | t }}</span>
+        <input name="title" [(ngModel)]="newTitle" required autofocus />
+      </label>
+      <label class="ns-field">
+        <span>{{ 'ui.Content' | t }}</span>
+        <textarea name="content" [(ngModel)]="newContent"></textarea>
+      </label>
+      <div class="ns-field-row">
+        <label class="ns-field">
+          <span>{{ 'ui.Type' | t }}</span>
+          <select name="type" [(ngModel)]="newType">
+            <option value="text">{{ 'ui.Text' | t }}</option>
+            <option value="reminder">{{ 'ui.Reminder' | t }}</option>
+          </select>
+        </label>
+        <label class="ns-field">
+          <span>{{ 'ui.Visibility' | t }}</span>
+          <select name="visibility" [(ngModel)]="newVisibility">
+            <option value="private">{{ 'ui.vis.private' | t }}</option>
+            <option value="shared">{{ 'ui.vis.shared' | t }}</option>
+            <option value="public">{{ 'ui.vis.public' | t }}</option>
+          </select>
+        </label>
+      </div>
+      <div class="ns-field-row" *ngIf="newType === 'reminder'">
+        <label class="ns-field">
+          <span>{{ 'ui.Start' | t }}</span>
+          <input type="datetime-local" name="start" [(ngModel)]="newStartDate" />
+        </label>
+        <label class="ns-field">
+          <span>{{ 'ui.End' | t }}</span>
+          <input type="datetime-local" name="end" [(ngModel)]="newEndDate" />
+        </label>
+      </div>
+      <div class="color-row">
+        <span>{{ 'ui.Color' | t }}</span>
+        <button type="button" *ngFor="let c of colors" class="swatch" [class.active]="newColor === c"
+                [style.background]="c || 'var(--ns-surface-muted)'" (click)="newColor = c"></button>
+      </div>
+      <label class="ns-check">
+        <input type="checkbox" name="draft" [(ngModel)]="newIsDraft" />
+        {{ 'ui.Save as draft' | t }}
+      </label>
+      <p class="ns-msg error" *ngIf="createMsg()">{{ createMsg() }}</p>
+      <div class="ns-modal-actions">
+        <ion-button fill="clear" color="medium" type="button" (click)="closeCreate()">{{ 'common.cancel' | t }}</ion-button>
+        <ion-button type="submit" [disabled]="!newTitle.trim()">{{ 'common.save' | t }}</ion-button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Share note -->
+  <div class="ns-modal-overlay" slot="fixed" *ngIf="shareOpen()" (click)="closeShare()">
+    <div class="ns-modal" (click)="$event.stopPropagation()">
+      <h2>{{ 'ui.Share note' | t }}</h2>
+      <form class="search-row" (ngSubmit)="doSearch()">
+        <label class="ns-field">
+          <span>{{ 'ui.Username' | t }}</span>
+          <input name="q" [ngModel]="shareQuery()" (ngModelChange)="shareQuery.set($event)" [placeholder]="'ui.Enter username' | t" />
+        </label>
+        <ion-button type="submit" [attr.aria-label]="'common.search' | t">
+          <ion-icon slot="icon-only" name="search-outline"></ion-icon>
+        </ion-button>
+      </form>
+
+      <button type="button" *ngFor="let u of shareResults()" class="ns-row user-row" [class.selected]="shareSelectedId === u.userID"
+              (click)="selectUser(u.userID, u.username)">
+        <span class="ns-avatar">{{ (u.username || '?')[0].toUpperCase() }}</span>
+        <span class="ns-row-main">
+          <h3>{{ u.username }}</h3>
+          <p *ngIf="u.userTag">#{{ u.userTag }}</p>
+        </span>
+        <ion-icon *ngIf="shareSelectedId === u.userID" name="checkmark-circle" color="primary"></ion-icon>
+      </button>
+
+      <label class="ns-field perm">
+        <span>{{ 'ui.Permission' | t }}</span>
+        <select [(ngModel)]="sharePerm">
+          <option value="view">{{ 'ui.perm.view' | t }}</option>
+          <option value="edit">{{ 'ui.perm.edit' | t }}</option>
+        </select>
+      </label>
+
+      <p class="ns-msg" [class.error]="shareMsg() !== 'notes.shared'" *ngIf="shareMsg()">{{ shareMsg() | t }}</p>
+      <div class="ns-modal-actions">
+        <ion-button fill="clear" color="medium" (click)="closeShare()">{{ 'common.close' | t }}</ion-button>
+        <ion-button (click)="doShare()" [disabled]="!shareSelectedId">{{ 'ui.Share' | t }}</ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

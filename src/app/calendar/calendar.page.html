@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'calendar.title' | t }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ns-page">
+  <div class="ns-container">
+    <section class="ns-hero">
+      <div>
+        <h1>{{ 'ui.Upcoming notes' | t }}</h1>
+        <p>{{ 'ui.Reminders and notes in the selected period' | t }}</p>
+      </div>
+    </section>
+
+    <form class="ns-panel range" (ngSubmit)="load()">
+      <label class="ns-field">
+        <span>{{ 'ui.From' | t }}</span>
+        <input type="datetime-local" name="from" [ngModel]="from()" (ngModelChange)="from.set($event)" />
+      </label>
+      <label class="ns-field">
+        <span>{{ 'ui.To' | t }}</span>
+        <input type="datetime-local" name="to" [ngModel]="to()" (ngModelChange)="to.set($event)" />
+      </label>
+      <ion-button type="submit" [disabled]="loading()">
+        <ion-icon slot="start" name="search-outline"></ion-icon>
+        {{ 'ui.Show' | t }}
+      </ion-button>
+    </form>
+
+    <p class="ns-msg error" *ngIf="error()">{{ error() | t }}</p>
+
+    <div *ngIf="loading()" class="ns-loading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <span>{{ 'common.loading' | t }}</span>
+    </div>
+
+    <div *ngIf="!loading() && !error() && notes().length === 0" class="ns-empty-state">
+      <ion-icon name="calendar-outline" class="ns-empty-icon"></ion-icon>
+      <h3>{{ 'ui.Nothing scheduled' | t }}</h3>
+      <p>{{ 'ui.Try a wider date range.' | t }}</p>
+    </div>
+
+    <div class="timeline" *ngIf="!loading() && notes().length > 0">
+      <article *ngFor="let n of notes()" class="ns-row event" [style.--note-accent]="n.color || null">
+        <span class="event-icon"><ion-icon name="time-outline"></ion-icon></span>
+        <div class="ns-row-main">
+          <h3 dir="auto">{{ n.title }}</h3>
+          <p dir="auto">{{ n.contents || '—' }}</p>
+          <p class="when"><bdi>{{ fmt(n.startDate || n.createdAt) }}</bdi><ng-container *ngIf="n.endDate"> – <bdi>{{ fmt(n.endDate) }}</bdi></ng-container></p>
+        </div>
+        <span class="ns-tag primary">{{ (n.noteType === 'reminder' ? 'ui.Reminder' : 'ui.Text') | t }}</span>
+      </article>
+    </div>
+  </div>
+</ion-content>

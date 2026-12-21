@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" color="medium" [attr.aria-label]="'common.back' | t">
+        <ion-icon slot="icon-only" name="chevron-back-outline" flipRtl></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'shared.title' | t }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ns-page">
+  <div class="ns-container">
+    <section class="ns-hero">
+      <div>
+        <h1>{{ 'shared.title' | t }}</h1>
+        <p>{{ notes().length }} {{ 'ui.notes shared by your friends' | t }}</p>
+      </div>
+    </section>
+
+    <p class="ns-msg error" *ngIf="error()">{{ error() }}</p>
+    <p class="ns-msg" *ngIf="shareMsg()">{{ shareMsg() | t }}</p>
+
+    <div *ngIf="loading()" class="ns-loading"><ion-spinner name="crescent"></ion-spinner></div>
+
+    <div *ngIf="!loading() && !error() && notes().length === 0" class="ns-empty-state">
+      <ion-icon name="share-social-outline" class="ns-empty-icon"></ion-icon>
+      <h3>{{ 'ui.Nothing shared yet' | t }}</h3>
+      <p>{{ 'ui.Notes your friends share with you will appear here.' | t }}</p>
+    </div>
+
+    <div class="shared-grid">
+      <article *ngFor="let n of notes()" class="shared-card" [style.--note-accent]="n.color || null">
+        <h2 dir="auto">{{ n.title }}</h2>
+        <p class="owner" *ngIf="n.ownerUsername"><ion-icon name="person-outline"></ion-icon> {{ n.ownerUsername }}</p>
+        <p class="content" dir="auto">{{ n.contents || '—' }}</p>
+        <footer>
+          <span class="ns-tag primary">{{ (n.noteType === 'reminder' ? 'ui.Reminder' : 'ui.Text') | t }}</span>
+          <span class="ns-tag" [class.primary]="n.permission === 'edit'">{{ ('ui.perm.' + (n.permission || 'view')) | t }}</span>
+          <span class="spacer"></span>
+          <ion-button *ngIf="n.permission === 'edit'" fill="clear" size="small" (click)="openEdit(n)" [attr.aria-label]="'ui.Edit note' | t">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" size="small" [color]="n.isFavorite ? 'warning' : 'primary'" (click)="favorite(n)" [attr.aria-label]="'ui.Save' | t">
+            <ion-icon slot="icon-only" [name]="n.isFavorite ? 'bookmark' : 'bookmark-outline'"></ion-icon>
+          </ion-button>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <div class="ns-modal-overlay" slot="fixed" *ngIf="editing()" (click)="closeEdit()">
+    <form class="ns-modal" (click)="$event.stopPropagation()" (ngSubmit)="saveEdit()">
+      <h2>{{ 'ui.Edit note' | t }}</h2>
+      <label class="ns-field">
+        <span>{{ 'ui.Title' | t }}</span>
+        <input name="title" dir="auto" [ngModel]="editTitle()" (ngModelChange)="editTitle.set($event)" required />
+      </label>
+      <label class="ns-field">
+        <span>{{ 'ui.Content' | t }}</span>
+        <textarea name="content" dir="auto" [ngModel]="editContent()" (ngModelChange)="editContent.set($event)"></textarea>
+      </label>
+      <p class="ns-msg error" *ngIf="editMsg()">{{ editMsg() }}</p>
+      <div class="ns-modal-actions">
+        <ion-button fill="clear" color="medium" type="button" (click)="closeEdit()">{{ 'common.cancel' | t }}</ion-button>
+        <ion-button type="submit" [disabled]="saving() || !editTitle().trim()">{{ 'common.save' | t }}</ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>

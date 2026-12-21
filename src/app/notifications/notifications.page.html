@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" color="medium" [attr.aria-label]="'common.back' | t">
+        <ion-icon slot="icon-only" name="chevron-back-outline" flipRtl></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'notif.title' | t }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ns-page">
+  <div class="ns-container">
+    <section class="ns-hero">
+      <div>
+        <h1>{{ 'notif.title' | t }}</h1>
+        <p>{{ unread() }} {{ 'notif.unreadCount' | t }}</p>
+      </div>
+      <ion-button fill="outline" (click)="markAll()" [disabled]="unread() === 0">
+        <ion-icon slot="start" name="checkmark-done-outline"></ion-icon>
+        {{ 'notif.markAll' | t }}
+      </ion-button>
+    </section>
+
+    <div *ngIf="loading()" class="ns-loading"><ion-spinner name="crescent"></ion-spinner></div>
+    <p class="ns-msg error" *ngIf="error()">{{ error() | t }}</p>
+
+    <div *ngIf="!loading() && !error() && items().length === 0" class="ns-empty-state">
+      <ion-icon name="notifications-outline" class="ns-empty-icon"></ion-icon>
+      <h3>{{ 'notif.empty' | t }}</h3>
+      <p>{{ 'notif.emptyHint' | t }}</p>
+    </div>
+
+    <div class="list" *ngIf="!loading() && items().length > 0">
+      <button *ngFor="let n of items()" type="button" class="ns-row notif" [class.unread]="!n.isRead" (click)="open(n)">
+        <span class="notif-icon"><ion-icon [name]="icon(n)"></ion-icon></span>
+        <span class="ns-row-main">
+          <h3>
+            <bdi class="who">{{ n.notifierUsername || '—' }}</bdi>
+            {{ messageKey(n) | t }}
+            <bdi *ngIf="n.noteTitle" class="note-title" dir="auto">«{{ n.noteTitle }}»</bdi>
+          </h3>
+          <p>{{ when(n.issueDate) }}</p>
+        </span>
+        <span class="dot" *ngIf="!n.isRead" [attr.aria-label]="'notif.new' | t"></span>
+      </button>
+    </div>
+  </div>
+</ion-content>

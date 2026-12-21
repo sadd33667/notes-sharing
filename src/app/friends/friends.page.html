@@ -1,0 +1,85 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'dashboard.friends' | t }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ns-page">
+  <div class="ns-container">
+    <section class="ns-hero">
+      <div>
+        <h1>{{ 'dashboard.friends' | t }}</h1>
+        <p>{{ 'ui.Share notes with people you study with' | t }}</p>
+      </div>
+    </section>
+
+    <section class="ns-panel">
+      <h2 class="ns-panel-title"><ion-icon name="person-add-outline"></ion-icon>{{ 'ui.Add a friend' | t }}</h2>
+      <form class="add-row" (ngSubmit)="send()">
+        <label class="ns-field">
+          <span>{{ 'ui.Username' | t }}</span>
+          <input name="username" [(ngModel)]="newUsername" [placeholder]="'ui.Enter username' | t" autocomplete="off" />
+        </label>
+        <ion-button type="submit" [disabled]="busy() || !newUsername().trim()">{{ 'ui.Send request' | t }}</ion-button>
+      </form>
+      <p *ngIf="msg()" role="status" class="ns-msg" [class.error]="actionFailed()">{{ msg() | t }}</p>
+    </section>
+
+    <div *ngIf="loading()" class="ns-loading" role="status">
+      <ion-spinner name="crescent"></ion-spinner>
+      <span>{{ 'common.loading' | t }}</span>
+    </div>
+
+    <div *ngIf="loadFailed()" class="ns-msg error" role="alert">
+      {{ 'friends.loadError' | t }}
+      <ion-button size="small" fill="clear" (click)="load()">{{ 'common.retry' | t }}</ion-button>
+    </div>
+
+    <div class="ns-grid-2" *ngIf="!loading()">
+      <section class="ns-panel">
+        <h2 class="ns-panel-title">
+          <ion-icon name="mail-outline"></ion-icon>{{ 'ui.Pending requests' | t }}
+          <span class="ns-count">{{ pending().length }}</span>
+        </h2>
+        <div *ngIf="!loadFailed() && pending().length === 0" class="ns-empty-state">
+          <ion-icon name="mail-outline" class="ns-empty-icon"></ion-icon>
+          <h3>{{ 'ui.No pending requests' | t }}</h3>
+          <p>{{ 'ui.Friend requests will appear here.' | t }}</p>
+        </div>
+        <div *ngFor="let p of pending()" class="ns-row">
+          <span class="ns-avatar">{{ (p.friendUsername || '?')[0].toUpperCase() }}</span>
+          <div class="ns-row-main">
+            <h3>{{ p.friendUsername }}</h3>
+            <p>{{ 'ui.Pending' | t }}</p>
+          </div>
+          <div class="ns-row-actions">
+            <ion-button size="small" color="success" [disabled]="busy()" (click)="accept(p.relationshipID)">{{ 'ui.Accept' | t }}</ion-button>
+            <ion-button size="small" fill="outline" color="medium" [disabled]="busy()" (click)="reject(p.relationshipID)">{{ 'ui.Reject' | t }}</ion-button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ns-panel">
+        <h2 class="ns-panel-title">
+          <ion-icon name="people-outline"></ion-icon>{{ 'ui.My friends' | t }}
+          <span class="ns-count">{{ friends().length }}</span>
+        </h2>
+        <div *ngIf="!loadFailed() && friends().length === 0" class="ns-empty-state">
+          <ion-icon name="people-outline" class="ns-empty-icon"></ion-icon>
+          <h3>{{ 'ui.No friends yet' | t }}</h3>
+          <p>{{ 'ui.Send a friend request to get started.' | t }}</p>
+        </div>
+        <div *ngFor="let f of friends()" class="ns-row">
+          <span class="ns-avatar">{{ (f.friendUsername || '?')[0].toUpperCase() }}</span>
+          <div class="ns-row-main">
+            <h3>{{ f.friendUsername }}</h3>
+            <p>{{ ('ui.status.' + (f.status || 'accepted')) | t }}</p>
+          </div>
+          <ion-button fill="clear" color="danger" size="small" [disabled]="busy()" (click)="remove(f.relationshipID)" [attr.aria-label]="'ui.Remove' | t">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </section>
+    </div>
+  </div>
+</ion-content>

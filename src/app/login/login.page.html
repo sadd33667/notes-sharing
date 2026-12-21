@@ -1,0 +1,87 @@
+<ion-content [fullscreen]="true" class="login-bg">
+  <div class="login-wrapper">
+    <div class="brand">
+      <div class="logo">
+        <ion-icon name="document-text-outline"></ion-icon>
+      </div>
+      <h1>{{ 'app.title' | t }}</h1>
+      <p class="tagline">{{ 'login.tagline' | t }}</p>
+    </div>
+
+    <ion-card class="login-card">
+      <ion-card-header>
+        <ion-card-title>{{ (isRegister ? 'login.register' : 'login.welcome') | t }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <form (ngSubmit)="submit()">
+          <ion-item *ngIf="isRegister" lines="inset" class="ion-margin-bottom">
+            <ion-icon name="person-outline" slot="start" color="medium"></ion-icon>
+            <ion-label position="stacked">{{ 'login.username' | t }}</ion-label>
+            <ion-input [(ngModel)]="username" name="username" required autocomplete="username"></ion-input>
+          </ion-item>
+          <ion-item lines="inset" class="ion-margin-bottom">
+            <ion-icon name="mail-outline" slot="start" color="medium"></ion-icon>
+            <ion-label position="stacked">{{ 'login.email' | t }}</ion-label>
+            <ion-input type="email" autocomplete="email" [(ngModel)]="email" name="email" required placeholder="you@example.com"></ion-input>
+          </ion-item>
+          <ion-item lines="inset" class="ion-margin-bottom">
+            <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
+            <ion-label position="stacked">{{ 'login.password' | t }}</ion-label>
+            <ion-input type="password" [(ngModel)]="password" name="password" required minlength="8" [autocomplete]="isRegister ? 'new-password' : 'current-password'"></ion-input>
+          </ion-item>
+
+          <div class="forgot-link" *ngIf="!isRegister">
+            <ion-button fill="clear" size="small" (click)="openForgot()">{{ 'login.forgot' | t }}</ion-button>
+          </div>
+
+          <ion-button expand="block" type="submit" [disabled]="submitting()" class="main-btn ion-margin-top">
+            {{ (submitting() ? 'common.loading' : isRegister ? 'login.registerBtn' : 'login.submit') | t }}
+          </ion-button>
+        </form>
+
+        <ion-text color="danger" *ngIf="error()">
+          <p class="error-msg" role="alert">{{ error() }}</p>
+        </ion-text>
+
+        <ion-button fill="clear" (click)="toggleMode()" [disabled]="submitting()" class="switch-btn">
+          {{ (isRegister ? 'login.hasAccount' : 'login.noAccount') | t }}
+        </ion-button>
+
+        <!-- Forgot password modal -->
+        <div *ngIf="forgotOpen" class="modal-overlay" (click)="closeForgot()">
+          <div class="modal-card" (click)="$event.stopPropagation()">
+            <h3>{{ 'login.reset' | t }}</h3>
+            <!-- Step 1: email -->
+            <ng-container *ngIf="resetStep() === 'email'">
+              <p class="reset-hint">{{ 'login.resetIntro' | t }}</p>
+              <ion-item lines="inset">
+                <ion-label position="stacked">{{ 'ui.Email' | t }}</ion-label>
+                <ion-input type="email" [(ngModel)]="resetEmail" name="resetEmail" placeholder="you@example.com"></ion-input>
+              </ion-item>
+              <ion-button expand="block" (click)="sendResetCode()" [disabled]="resetBusy() || !resetEmail.trim()" class="ion-margin-top">{{ 'login.sendCode' | t }}</ion-button>
+            </ng-container>
+
+            <!-- Step 2: code + new password -->
+            <ng-container *ngIf="resetStep() === 'code'">
+              <ion-item lines="inset">
+                <ion-label position="stacked">{{ 'login.code' | t }}</ion-label>
+                <ion-input inputmode="numeric" maxlength="6" [(ngModel)]="resetCode" name="resetCode" placeholder="123456"></ion-input>
+              </ion-item>
+              <ion-item lines="inset">
+                <ion-label position="stacked">{{ 'ui.New password (min 8)' | t }}</ion-label>
+                <ion-input type="password" [(ngModel)]="resetPwd" name="resetPwd" minlength="8" autocomplete="new-password"></ion-input>
+              </ion-item>
+              <ion-button expand="block" (click)="doReset()" [disabled]="resetBusy()" class="ion-margin-top">{{ 'login.reset' | t }}</ion-button>
+              <ion-button fill="clear" size="small" (click)="sendResetCode()" [disabled]="resetBusy()">{{ 'login.resendCode' | t }}</ion-button>
+            </ng-container>
+
+            <ion-text [color]="resetFailed() ? 'danger' : 'success'" *ngIf="resetMsg()"><p class="msg" role="status">{{ resetMsg() | t }}</p></ion-text>
+            <ion-button fill="clear" (click)="closeForgot()" class="ion-margin-top">{{ 'common.close' | t }}</ion-button>
+          </div>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
